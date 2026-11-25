@@ -1,0 +1,11 @@
+write a fun that accept string whose length is len , the string has some #. you have to move all the hashes to the fronth of the string and return whole string back and print it 
+input - move#hash#to#front ###movehashtofront
+
+
+you have to write a fun that accept the following string s and char c your job is to replace all the occurrence of char c in string and capitilize or decapitalize it based on the c
+input "hello world" char-l  output "heLLo worLd";
+
+
+
+you are given string where multiple characters are repeated continuously and you are supposed to  reduce the size of string using mathemeatical logic given as example below 
+input = abbccccc  a1b2c5

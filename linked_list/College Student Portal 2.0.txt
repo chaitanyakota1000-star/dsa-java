@@ -1,0 +1,1164 @@
+College Student Portal 2.0
+Phase 0 — Product Requirements
+1. Project Vision
+
+Build a modern, secure, centralized college student portal that provides students, staff, and administrators with a single platform to manage academic records, personal information, documents, certifications, activities, communication, and institutional services.
+
+The goal is not simply to redesign the existing portal. The goal is to make information easier to manage, find, secure, and use.
+
+2. Problem Statement
+
+Traditional college portals often focus mainly on basic functions such as:
+
+Viewing marks
+Basic student information
+Notices
+Registration
+
+As students progress through college, their information becomes scattered across different systems, files, emails, and platforms.
+
+Students may need to manage:
+
+Academic records
+Certificates
+NPTEL courses
+Internships
+Hackathons
+Projects
+Achievements
+Important documents
+
+The new portal will bring these into one organized platform.
+
+3. Main Goals
+
+The system should provide:
+
+🔐 Security
+
+Protect student information and prevent unauthorized access.
+
+📊 Centralization
+
+Keep important student information in one place.
+
+🔎 Better Search
+
+Allow users to quickly find relevant academic information and documents.
+
+👤 Personalization
+
+Give every student a personalized dashboard.
+
+👨‍🏫 Role-based management
+
+Provide different capabilities to students, staff, and administrators.
+
+⚡ Usability
+
+Make common tasks fast and simple.
+
+📈 Scalability
+
+Design the system so it can eventually support a large number of students.
+
+4. User Roles
+
+We'll initially have four roles.
+
+👨‍🎓 Student
+
+The primary user.
+
+Can:
+
+Manage own profile
+View academic records
+View marks
+View SGPA/CGPA
+Upload documents
+Manage certificates
+Manage NPTEL information
+Manage achievements
+View activities
+Search own information
+Download documents
+View notifications
+View own login/activity history
+Manage account settings
+Change password
+Select theme
+👨‍🏫 Staff
+
+Staff members can manage information they are authorized to handle.
+
+Can potentially:
+
+View assigned students
+Search students within permitted scope
+Enter/update marks
+Verify uploaded documents
+Manage relevant academic information
+View student activities
+Send relevant announcements
+
+Staff should not automatically have access to everything.
+
+🛠 Admin
+
+Admin manages the college portal.
+
+Can:
+
+Manage students
+Manage staff
+Manage departments
+Manage academic structures
+Manage academic records
+Manage documents
+Manage announcements
+View reports
+Search institutional data
+Review activity/audit logs
+⚙️ System Administrator
+
+Technical/system-level role.
+
+Can manage:
+
+Roles
+Permissions
+System configuration
+Technical settings
+Security monitoring
+System-level logs
+
+This role should be kept separate from normal college administration.
+
+5. Student Dashboard
+
+After login, the student gets a personalized dashboard.
+
+Example:
+
+┌─────────────────────────────────────────────┐
+│ Welcome, Chaitanya 👋                       │
+│ CSE • 3rd Year • Semester 5                 │
+├─────────────────────────────────────────────┤
+│                                             │
+│  CGPA        Documents       Certificates   │
+│  8.7            12                8         │
+│                                             │
+├─────────────────────────────────────────────┤
+│                                             │
+│  Academic       Documents      NPTEL        │
+│  Records        & Certificates              │
+│                                             │
+│  Achievements   Activities     Notifications│
+│                                             │
+├─────────────────────────────────────────────┤
+│ Recent Activity                             │
+│ • Certificate uploaded                      │
+│ • Marks updated                             │
+│ • NPTEL registration                        │
+└─────────────────────────────────────────────┘
+6. Authentication
+
+Authentication is a core system, not just a login page.
+
+Registration
+College Email
+       ↓
+Validate email
+       ↓
+Email verification
+       ↓
+Create password
+       ↓
+Secure password hashing
+       ↓
+Account created
+Login
+Email + Password
+       ↓
+Validate credentials
+       ↓
+Authenticate user
+       ↓
+Create secure session
+       ↓
+Dashboard
+Required features
+College email validation
+Email verification
+Secure password hashing
+Login
+Logout
+Password reset
+Change password
+Session management
+Login attempt protection
+Rate limiting
+Login history
+
+Passwords will never be stored as plain text.
+
+7. Authorization
+
+Authentication answers:
+
+Who are you?
+
+Authorization answers:
+
+What are you allowed to do?
+
+We'll use Role-Based Access Control (RBAC).
+
+Example:
+
+Student
+  ↓
+Own profile ✓
+Own marks ✓
+Other student's marks ✗
+Admin settings ✗
+
+Staff:
+
+Staff
+  ↓
+Assigned students ✓
+Update assigned marks ✓
+All system settings ✗
+
+Admin:
+
+Admin
+  ↓
+Manage students ✓
+Manage staff ✓
+Manage academic records ✓
+System configuration → limited
+
+Authorization will be enforced on the backend.
+
+8. Student Profile
+Personal information
+Name
+Student ID
+College email
+Phone
+Profile picture
+Department
+Program
+Batch
+Address
+Academic identity
+Roll number
+Department
+Program
+Current semester
+Admission year
+Graduation year
+
+Students can edit only information they're permitted to change.
+
+9. Academic Module
+
+Students can view:
+
+Semester records
+Semester 1
+ ├── Mathematics
+ ├── Programming
+ ├── Physics
+ └── ...
+
+Each subject can contain:
+
+Internal marks
+External marks
+Total
+Grade
+Credits
+
+System can calculate:
+
+SGPA
+CGPA
+Academic history
+
+Staff/admin can manage official academic records according to permissions.
+
+10. Documents & Certificates
+
+Students can manage:
+
+Documents
+ID documents
+Academic documents
+Internship documents
+Other required documents
+Certificates
+NPTEL
+Coursera
+Workshops
+Hackathons
+Competitions
+Internships
+Courses
+Achievements
+
+Each document should have metadata such as:
+
+Name
+Type
+Description
+Upload date
+Issue date
+File
+Verification status
+
+Possible statuses:
+
+Pending
+Verified
+Rejected
+11. NPTEL Module
+
+Students can maintain:
+
+Course name
+Course ID
+Semester
+Registration status
+Exam status
+Score
+Certificate
+
+Example:
+
+NPTEL
+
+Cloud Computing
+2026
+
+Registration: Completed
+Exam: Completed
+Score: 82%
+Certificate: Verified
+12. Achievements & Activities
+
+Students can maintain:
+
+Activities
+Internships
+Hackathons
+Workshops
+Competitions
+Projects
+Conferences
+Achievements
+Awards
+Certifications
+Competition wins
+Academic achievements
+
+This eventually creates a digital student portfolio inside the college system.
+
+13. Search System
+
+Search will be one of the project's important features.
+
+Student search
+
+Search by:
+
+Name
+Student ID
+Department
+Batch
+Semester
+Academic search
+
+Filter by:
+
+Semester
+Subject
+Grade
+Marks
+Document search
+
+Search by:
+
+Certificate
+Document type
+Organization
+Year
+Status
+Advanced search
+
+Eventually:
+
+Department = CSE
+Semester = 5
+CGPA > 8
+Certificate = NPTEL
+Year = 2026
+
+We'll first use proper MySQL indexes, queries, filtering, sorting and pagination.
+
+Only if our requirements justify it will we introduce a dedicated search technology.
+
+14. Login & Activity History
+
+Students can see their own activity.
+
+Example:
+
+September 3, 2026
+10:32 PM
+Successful login
+
+September 2, 2026
+08:15 AM
+Certificate uploaded
+
+September 1, 2026
+11:20 AM
+Profile updated
+
+Admins can have appropriate audit visibility.
+
+Important administrative actions should be recorded.
+
+15. Notifications
+
+The system can notify students about:
+
+New announcements
+Marks published
+Certificate verification
+Important deadlines
+NPTEL updates
+College events
+16. Admin Dashboard
+
+Admin gets an overview:
+
+Students:       4,250
+Staff:            180
+Departments:       12
+Pending Docs:      87
+Announcements:      5
+
+Possible management sections:
+
+Students
+Staff
+Departments
+Academics
+Documents
+Announcements
+Reports
+Audit Logs
+17. Staff Dashboard
+
+Staff gets only the functionality relevant to their responsibilities.
+
+Example:
+
+My Students
+Academic Records
+Marks
+Document Verification
+Announcements
+
+Permissions can be different for different staff members.
+
+18. UI/UX
+
+The UI should be:
+
+Modern
+Clean
+Responsive
+Accessible
+Fast
+Consistent
+Theme
+☀ Light Mode
+🌙 Dark Mode
+Landing page
+
+You have full control over:
+
+College branding
+Logo
+Typography
+Colors
+Hero section
+Navigation
+Animations
+Login/registration entry
+
+But UI polish comes after the core system is functional.
+
+19. Security Requirements
+
+This deserves its own section because you're handling student information.
+
+The system should consider:
+
+Secure password hashing
+Authentication
+Authorization
+Input validation
+SQL injection prevention
+XSS protection
+CSRF protection where applicable
+Rate limiting
+Secure file uploads
+Access-controlled file downloads
+Secure session/token handling
+Environment variables for secrets
+Audit logging
+Dependency security
+HTTPS in production
+
+We will use established security libraries and standards, not create our own cryptographic algorithms.
+
+20. MVP
+
+This is what we should get working first:
+
+                  MVP
+                   │
+        ┌──────────┼──────────┐
+        ↓          ↓          ↓
+ Authentication   RBAC     Student
+                            Profile
+        │          │          │
+        └──────────┼──────────┘
+                   ↓
+             Academic Records
+                   ↓
+             Documents
+                   ↓
+             Basic Search
+                   ↓
+              Admin Panel
+
+If these work properly, you already have a substantial portal.
+
+21. Version 2
+
+After MVP:
+
+NPTEL
+Achievements
+Internships
+Notifications
+Activity history
+Advanced filters
+Analytics
+Better search
+22. Advanced Version
+
+Only after the foundation is stable:
+
+AI-powered search
+Semantic document search
+Document classification
+Intelligent recommendations
+Advanced analytics
+Automated verification
+Mobile application
+
+These are future possibilities, not requirements for the first version.
+
+23. Non-Functional Requirements
+
+The system should be:
+
+Secure
+
+Unauthorized users must not access protected data.
+
+Fast
+
+Common operations should respond quickly.
+
+Scalable
+
+The architecture should support growth in students and data.
+
+Maintainable
+
+Code should be organized and understandable.
+
+Reliable
+
+Important data shouldn't disappear because of application errors.
+
+Usable
+
+Students should be able to understand the interface without training.
+
+24. Success Criteria
+
+At the end of the MVP, we should be able to demonstrate:
+
+Student
+
+Register → verify email → login → view dashboard → manage profile → view marks → upload certificate → search → logout.
+
+Staff
+
+Login → see permitted students → update permitted academic information → verify documents.
+
+Admin
+
+Login → manage users → manage academic information → manage documents → search → review audit activity.
+
+Security
+
+Student A cannot access Student B's private information, even by manually changing API requests.
+
+That's a very important demonstration.
+
+⭐ Phase 0 is now our foundation
+
+I would consider this our working requirements specification, not something we have to freeze forever.
+
+As we build, we can discover requirements we missed. That's normal software engineering.
+
+But we now have enough structure to move toward Phase 1.
+
+
+
+1. Technology Stack
+
+For now:
+
+Frontend  → React
+Backend   → Node.js + Express
+Database  → MySQL
+
+We don't add extra technologies yet unless we discover a real requirement for them.
+
+Goal: Understand what each technology is responsible for.
+
+2. High-Level Architecture
+
+Understand this flow:
+
+Student / Staff / Admin
+          ↓
+       React UI
+          ↓
+      HTTP / API
+          ↓
+    Node + Express
+          ↓
+ Authentication
+          ↓
+ Authorization
+          ↓
+    Business Logic
+          ↓
+        MySQL
+
+Goal: You should be able to explain what happens when a user clicks a button.
+
+3. Frontend Architecture
+
+Plan:
+
+frontend/
+└── src/
+    ├── components/
+    ├── pages/
+    ├── layouts/
+    ├── services/
+    ├── hooks/
+    ├── context/
+    └── utils/
+
+Pages will eventually include:
+
+Login
+Register
+Student Dashboard
+Student Profile
+Academic Records
+Documents
+Certificates
+NPTEL
+Staff Dashboard
+Admin Dashboard
+Settings
+
+Don't build all these pages yet.
+
+4. Backend Architecture
+
+Plan a modular monolith:
+
+backend/
+└── src/
+    ├── config/
+    ├── routes/
+    ├── controllers/
+    ├── services/
+    ├── middleware/
+    ├── validators/
+    ├── models/
+    └── utils/
+
+Understand the flow:
+
+Route
+ ↓
+Middleware
+ ↓
+Controller
+ ↓
+Service
+ ↓
+Database
+
+Goal: Don't put everything into server.js or app.js.
+
+5. Authentication & Authorization
+
+Separate these two concepts:
+
+Authentication
+
+Who are you?
+
+Login
+ ↓
+Verify credentials
+ ↓
+Create session
+ ↓
+Authenticated
+Authorization
+
+What are you allowed to do?
+
+Authenticated user
+        ↓
+      Role
+   ↙    ↓     ↘
+Student Staff Admin
+
+And also ownership:
+
+Student A
+   ↓
+Own data       ✅
+Student B data ❌
+
+This is one of the most important parts of your project.
+
+6. API Structure
+
+Organize APIs by module:
+
+/api/auth
+/api/students
+/api/academics
+/api/documents
+/api/certificates
+/api/nptel
+/api/activities
+/api/search
+/api/notifications
+/api/staff
+/api/admin
+
+Example:
+
+POST /api/auth/login
+
+GET /api/students/me
+
+GET /api/academics/me/marks
+
+POST /api/documents
+
+GET /api/search/documents
+
+Goal: Understand why each endpoint exists before writing it.
+
+7. Architecture Review
+
+This is the final step of Phase 1.
+
+Give your AI coding assistant:
+
+"I am designing a college student portal using React, Node.js, Express and MySQL. Review my Phase 0 requirements and Phase 1 architecture. Do not write code. Act as a senior software architect. Identify security problems, scalability problems, missing components, unnecessary complexity, and incorrect assumptions. Suggest improvements and explain why. Do not introduce new technologies unless there is a strong reason."
+
+Then bring the response here.
+
+We'll review it before moving to Phase 2 — Database Design.
+
+
+1. Identify Entities
+
+Goal: Find everything the system needs to store.
+
+Core
+⬜ Users
+⬜ Roles
+⬜ Students
+⬜ Staff
+⬜ Departments
+Academic
+⬜ Programs
+⬜ Semesters
+⬜ Subjects
+⬜ Marks
+Student activities
+⬜ Documents
+⬜ Certificates
+⬜ NPTEL records
+⬜ Activities/Achievements
+System
+⬜ Notifications
+⬜ Login logs
+⬜ Audit logs
+Checkpoint
+
+For every entity, you should be able to answer:
+
+"Why does this need to exist?"
+
+2. Define Relationships
+
+Now determine how entities connect.
+
+For example:
+
+Department
+    │
+    └── Students
+           │
+           ├── Marks
+           ├── Documents
+           ├── Certificates
+           ├── NPTEL
+           └── Activities
+Identify cardinality
+
+Ask:
+
+One-to-one?
+
+One-to-many?
+
+Many-to-many?
+
+Examples:
+
+Department 1 ──────── * Students
+
+Student 1 ─────────── * Documents
+
+Student 1 ─────────── * Certificates
+
+Student 1 ─────────── * Marks
+
+Subjects and students are potentially many-to-many through marks/enrollment records, depending on the final academic model.
+
+Checkpoint
+
+Create an ER diagram.
+
+Don't worry about making it beautiful. The relationships matter.
+
+3. Design Users & Roles ⭐⭐⭐⭐⭐
+
+Don't create separate authentication databases for students/staff/admin.
+
+Use:
+
+Users
+  │
+  └── Roles
+users
+
+Conceptually:
+
+id
+email
+password_hash
+role_id
+status
+created_at
+updated_at
+roles
+id
+name
+
+Potential roles:
+
+Student
+Staff
+Admin
+System Administrator
+Future possibility
+
+If your permissions become more complex:
+
+roles
+permissions
+role_permissions
+
+But don't add this unless we actually need it.
+
+Checkpoint
+
+You should be able to explain:
+
+Authentication identifies the user.
+
+Role/authorization determines what the user can do.
+
+4. Design Student Information
+
+Separate authentication from student information.
+
+Conceptually:
+
+Users
+   │
+   └── Student Profile
+
+Student profile can contain:
+
+student_id
+user_id
+name
+phone
+department
+program
+batch
+semester
+profile_picture
+address
+...
+Important
+
+Don't put things like:
+
+subject1
+subject2
+certificate1
+certificate2
+
+inside the student table.
+
+Those are separate related records.
+
+Checkpoint
+
+Ask:
+
+What information belongs to the student's account?
+
+What information belongs to their academic record?
+
+What information belongs to their documents?
+
+5. Design Academic Records ⭐⭐⭐⭐⭐
+
+We need to model:
+
+Student
+   ↓
+Semester
+   ↓
+Subject
+   ↓
+Marks
+
+A conceptual marks record:
+
+marks
+
+id
+student_id
+subject_id
+semester_id
+internal_marks
+external_marks
+total_marks
+grade
+credits
+
+But don't blindly use this design yet.
+
+We need to consider:
+
+Subjects can repeat across programs
+Students belong to programs
+Subjects may have different credits
+Semester structure may differ by program/batch
+Retakes/backlogs may exist
+Academic records may need historical accuracy
+
+These are exactly the kinds of things we need to resolve before writing SQL.
+
+Checkpoint
+
+Be able to answer:
+
+"How do I find all subjects and marks for Student X in Semester 5?"
+
+6. Design Documents & Activities
+Documents
+
+Conceptually:
+
+documents
+
+id
+student_id
+type
+title
+description
+file_reference
+status
+uploaded_at
+verified_at
+verified_by
+Certificates
+
+Potentially:
+
+certificates
+
+id
+student_id
+title
+issuer
+issue_date
+certificate_id
+document_id
+verification_status
+Activities
+activities
+
+id
+student_id
+type
+title
+organization
+description
+date
+document_id
+
+Possible types:
+
+Internship
+Hackathon
+Workshop
+Competition
+Project
+Achievement
+NPTEL
+nptel_records
+
+id
+student_id
+course
+course_id
+semester
+registration_status
+exam_status
+score
+certificate_id
+Checkpoint
+
+Decide:
+
+Should certificates be a type of document?
+
+Should NPTEL certificates connect to the certificate table?
+
+Which information should be common across activities?
+
+These decisions affect our final schema.
+
+7. Design Constraints & Indexes ⭐⭐⭐⭐⭐
+
+Now think about data correctness.
+
+Unique constraints
+
+Examples:
+
+College email → UNIQUE
+Student ID → UNIQUE
+Foreign keys
+
+For example:
+
+student_profiles.user_id
+        ↓
+users.id
+
+This prevents invalid relationships.
+
+NOT NULL
+
+Decide which information is mandatory.
+
+Indexes
+
+Think about the searches we actually need.
+
+For example:
+
+Search student by student ID
+Search student by email
+Search students by department
+Search documents by student
+Search marks by student + semester
+
+Then we design indexes based on those query patterns.
+
+Don't index every column.
+
+8. Review Database Design with AI
+
+Before writing SQL, give your AI assistant this:
+
+"I am building a college student portal using React, Node.js, Express and MySQL. I have completed my product requirements and system architecture. My current entities are: users, roles, students, staff, departments, programs, semesters, subjects, marks, documents, certificates, NPTEL records, activities, notifications, login logs and audit logs. Do not write SQL yet. Act as a senior database architect. Review this relational model. Identify missing entities, unnecessary entities, incorrect relationships, cardinality problems, normalization issues, foreign-key problems, security issues, data-integrity issues and indexing considerations. Pay special attention to ensuring that students cannot access another student's data. Also consider academic history, multiple programs, semesters, certificates and document verification. Explain every recommended change and don't introduce unnecessary complexity."
+
+Then bring the AI response here.
+
+We'll challenge it rather than automatically accepting it.
+
+🏁 PHASE 2 DONE WHEN...
+
+Don't move to Phase 3 until you have:
+
+☑ Entities
+☑ Relationships
+☑ Cardinalities
+☑ ER Diagram
+☑ Users & Roles
+☑ Student model
+☑ Academic model
+☑ Document model
+☑ Activity model
+☑ Constraints
+☑ Index strategy
+☑ AI review
+

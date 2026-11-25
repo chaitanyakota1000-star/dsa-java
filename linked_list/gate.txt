@@ -1,0 +1,5 @@
+gate 
+maths -- go classes for maths or amit khuruna
+
+logics gates -- physics wallah
+coa -- Bharath acharays unacademy gate csit and da or vishwadeep gothi --os
